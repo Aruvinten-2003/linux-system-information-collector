@@ -1,0 +1,58 @@
+{
+    "version": "2.0.0",
+    "options": {
+        "cwd": "${workspaceFolder}"
+    },
+    "problemMatcher": [],
+    "presentation": {
+        "reveal": "always",
+        "clear": true
+    },
+    "tasks": [
+        {
+            "label": "Collect snapshot",
+            "type": "process",
+            "command": "/bin/bash",
+            "args": ["collector.sh"],
+            "windows": {
+                "command": "wsl.exe",
+                "args": ["-d", "kali-linux", "--exec", "/bin/bash", "collector.sh"]
+            },
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            }
+        },
+        {
+            "label": "Show latest report",
+            "type": "process",
+            "command": "/bin/bash",
+            "args": ["reports.sh", "latest"],
+            "windows": {
+                "command": "wsl.exe",
+                "args": ["-d", "kali-linux", "--exec", "/bin/bash", "reports.sh", "latest"]
+            }
+        },
+        {
+            "label": "Compare last two reports",
+            "type": "process",
+            "command": "/bin/bash",
+            "args": ["reports.sh", "compare"],
+            "windows": {
+                "command": "wsl.exe",
+                "args": ["-d", "kali-linux", "--exec", "/bin/bash", "reports.sh", "compare"]
+            }
+        },
+        {
+            "label": "Test collector",
+            "type": "process",
+            "command": "/bin/bash",
+            "args": ["tests/test.sh"],
+            "windows": {
+                "command": "wsl.exe",
+                "args": ["-d", "kali-linux", "--exec", "/bin/bash", "tests/test.sh"]
+            },
+            "group": "test"
+        }
+    ]
+}
